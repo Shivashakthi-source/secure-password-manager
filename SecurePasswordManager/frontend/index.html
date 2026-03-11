@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Password Strength Tool</title>
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+}
+
+input{
+padding:10px;
+width:250px;
+}
+
+#result{
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Password Strength Checker</h2>
+
+<input type="password" id="password" placeholder="Enter password">
+
+<div id="result"></div>
+
+<script>
+
+const password = document.getElementById("password");
+const result = document.getElementById("result");
+
+password.addEventListener("input", function(){
+
+let value = password.value;
+let score = 0;
+
+if(value.length >= 8) score++;
+if(/[A-Z]/.test(value)) score++;
+if(/[0-9]/.test(value)) score++;
+if(/[!@#$%^&*]/.test(value)) score++;
+
+if(score <= 1){
+result.innerText = "Weak Password";
+result.style.color = "red";
+}
+else if(score <=3){
+result.innerText = "Medium Password";
+result.style.color = "orange";
+}
+else{
+result.innerText = "Strong Password";
+result.style.color = "green";
+}
+
+});
+
+</script>
+
+</body>
+</html>
